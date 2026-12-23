@@ -1,0 +1,47 @@
+$ python run.py
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=196 D=64 bf16=1 backward=1
+  cpu       loss 1.33654  max index 195
+  eager     loss 1.33654  max index 195  indices equal to CPU: 100.0%
+  compiled  RuntimeError: NRT Execution error occurred on Neuron for operation=model_default error message="NRT EXECUTION FAILED: Async execution failed with NRT status: 1006, one or more indirect memcopies and/or embedding updates are out of bound" Note: 
+RESULT: BUG REPRODUCED (compiled run fails)
+
+$ python run.py 196 0 1
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=196 D=64 bf16=0 backward=1
+  cpu       loss 1.33575  max index 195
+  eager     loss 1.33575  max index 195  indices equal to CPU: 100.0%
+  compiled  loss 1.33575  max index 195  indices equal to CPU: 100.0%
+RESULT: runs
+
+$ python run.py 196 1 0
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=196 D=64 bf16=1 backward=0
+  cpu       loss 1.33654  max index 195
+  eager     loss 1.33654  max index 195  indices equal to CPU: 100.0%
+  compiled  RuntimeError: NRT Execution error occurred on Neuron for operation=model_default error message="NRT EXECUTION FAILED: Async execution failed with NRT status: 1006, one or more indirect memcopies and/or embedding updates are out of bound" Note: 
+RESULT: BUG REPRODUCED (compiled run fails)
+
+$ python run.py 16 1 1
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=16 D=64 bf16=1 backward=1
+  cpu       loss 1.56508  max index 15
+  eager     loss 1.56508  max index 15  indices equal to CPU: 100.0%
+  compiled  RuntimeError: NRT Execution error occurred on Neuron for operation=model_default error message="NRT EXECUTION FAILED: Async execution failed with NRT status: 1006, one or more indirect memcopies and/or embedding updates are out of bound" Note: 
+RESULT: BUG REPRODUCED (compiled run fails)
+
+$ python run.py 250 1 1
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=250 D=64 bf16=1 backward=1
+  cpu       loss 1.31589  max index 249
+  eager     loss 1.31589  max index 249  indices equal to CPU: 100.0%
+  compiled  RuntimeError: NRT Execution error occurred on Neuron for operation=model_default error message="NRT EXECUTION FAILED: Async execution failed with NRT status: 1006, one or more indirect memcopies and/or embedding updates are out of bound" Note: 
+RESULT: BUG REPRODUCED (compiled run fails)
+
+$ python run.py 300 1 1
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+B=4 N=300 D=64 bf16=1 backward=1
+  cpu       loss 1.30713  max index 299
+  eager     loss 1.30713  max index 299  indices equal to CPU: 100.0%
+  compiled  loss 1.30713  max index 299  indices equal to CPU: 100.0%
+RESULT: runs
